@@ -538,9 +538,9 @@ ol.hacks li::marker{color:var(--coral);font-weight:700;font-family:var(--disp)}
 <section class="paso" id="reto" hidden>
   <header>
     <div class="oficio"><b>ORD. N° 05</b><br>ANT.: Tareas reales del Estado<br>MAT.: Ejercicio 1. Elige tu reto<br><span class="min">8 min</span></div>
-    <h2>Un reto del Estado, <em>listo para correr.</em></h2>
+    <h2>Un reto del Estado, <em>con trampas.</em></h2>
   </header>
-  <p class="sub">Elige uno. El prompt ya está armado con CREA y el insumo es un ejemplo ficticio. Cópialo, pégalo en la IA recomendada y mira qué pasa. Si terminas rápido, haz la segunda vuelta.</p>
+  <p class="sub">Elige uno. El prompt ya está armado con CREA y los documentos son ficticios, con errores escondidos a propósito. Copia todo con un botón, pégalo en la IA recomendada y descubre qué encuentra. Después compara con la lista de trampas.</p>
 
   <div class="retos" id="retos"></div>
 
@@ -868,31 +868,104 @@ var DESPUES = "CONTEXTO: Trabajo en la unidad que responde consultas sobre un fo
 
 /* ---------------- retos ---------------- */
 var RETOS = [
-  {id:"claro", ic:"A", t:"De ficha de trámite a lenguaje claro", s:"Una ficha que nadie entiende, en tres formatos para la ciudadanía", ia:"chatgpt",
-   prompt:"CONTEXTO: Trabajo en un servicio público que atiende a hogares rurales. Te pego la ficha oficial de un trámite. Mucha gente no la entiende y llama o va a la oficina a preguntar lo mismo.\n\nROL: Actúa como especialista en lenguaje claro para la ciudadanía, con experiencia en servicios públicos de Chile.\n\nESPECIFICACIONES: Conserva exactamente todos los requisitos, plazos, montos y excepciones. No agregues información que no esté en la ficha. Frases de máximo 20 palabras. Trata a la persona de tú, con respeto. Si algo de la ficha es ambiguo, márcalo con [REVISAR].\n\nACCIÓN: Entrégame tres versiones: (1) un texto para la página web con subtítulos, (2) un mensaje de WhatsApp de máximo 6 líneas, (3) una lista de «lo que necesitas tener a mano antes de postular».",
-   insumo:"FICHA DE TRÁMITE (ejemplo ficticio)\n\nNombre: Bono de Apoyo a la Conectividad Rural (BACR)\n\nDescripción: Beneficio económico de carácter anual destinado a contribuir al financiamiento del servicio de conectividad a internet de hogares ubicados en zonas rurales, conforme a los criterios de focalización establecidos en el reglamento respectivo.\n\nRequisitos: a) Ser jefe o jefa de hogar con residencia en una localidad calificada como rural según el instrumento vigente. b) Pertenecer al tramo del 60% de menores ingresos o mayor vulnerabilidad según el Registro Social de Hogares. c) Acreditar la contratación de un servicio de internet fijo o móvil mediante boleta o contrato con una antigüedad no superior a 90 días corridos. d) No haber sido beneficiario del mismo bono en el período inmediatamente anterior, salvo que el hogar cuente con integrantes en edad escolar.\n\nPlazo de postulación: desde el 1 de marzo hasta el 30 de abril, ambos inclusive. Las postulaciones recepcionadas fuera de plazo serán declaradas inadmisibles, sin perjuicio de lo dispuesto en el artículo 12 para casos de fuerza mayor debidamente acreditados.\n\nCanales: en línea mediante ClaveÚnica, o presencialmente en las oficinas municipales habilitadas.\n\nMonto: hasta $60.000 anuales, pagaderos en una cuota.\n\nResultados: se informarán dentro de los 45 días hábiles siguientes al cierre del proceso.",
-   vuelta:"Ahora audita tu propio trabajo: haz una tabla que compare cada requisito, plazo, monto y excepción de la ficha original con tus tres versiones. Marca con ✗ todo lo que se perdió o cambió.",
-   mira:"La segunda vuelta es la magia: la IA revisando su propio trabajo contra la fuente. Eso es Discernimiento automatizado, pero la última palabra sigue siendo tuya."},
-  {id:"minuta", ic:"B", t:"De notas desordenadas a minuta con compromisos", s:"Lo que se habló en la reunión, con responsables y plazos", ia:"claude",
-   prompt:"CONTEXTO: Coordino una mesa intersectorial de un municipio. Estas son mis notas desordenadas de la última reunión. Necesito enviar la minuta hoy.\n\nROL: Actúa como secretario técnico con experiencia en coordinación intersectorial en el sector público.\n\nESPECIFICACIONES: Usa solo lo que está en las notas. No inventes responsables ni fechas. Si una tarea no tiene responsable o plazo, escribe SIN RESPONSABLE o SIN PLAZO. Tono formal y breve. Máximo una página.\n\nACCIÓN: Entrégame la minuta con: asistentes, acuerdos, una tabla de compromisos (tarea, responsable, plazo, estado) y una lista de temas pendientes de definir.",
-   insumo:"NOTAS (ejemplo ficticio)\n\nnotas reu coord mesa intersectorial personas mayores, martes\n- partió tarde (15 min). están: Pablo (municipio), Andrea (salud), yo, Rodrigo (social). falta educación\n- tema 1 operativo invierno: salud dice que las vacunas llegan la 2da semana, hay que coordinar transporte para los de sectores altos. ¿municipio pone 2 vans? Pablo lo confirma la otra semana\n- se habló de hacer catastro de personas mayores que viven solas, nadie dijo quién\n- tema 2: plataforma de derivaciones sigue sin funcionar, Rodrigo manda correo a TI... ¿para cuándo? no quedó claro\n- Andrea propone feria de servicios en junio. todos de acuerdo. lugar: ¿gimnasio municipal o sede vecinal? quedó pendiente\n- próxima reunión: ¿primer martes del mes? alguien dijo que no podía\n- ojo presupuesto colaciones feria: falta ver con administración",
-   vuelta:"Redacta el correo para enviar esta minuta a los asistentes. Pide de forma explícita que cada persona confirme su compromiso y que alguien se haga cargo de los que dicen SIN RESPONSABLE.",
-   mira:"Fíjate si respetó los SIN RESPONSABLE o si «adivinó» quién hacía el catastro. Si inventó, ahí tienes un ejemplo perfecto de por qué se revisa todo."},
-  {id:"consulta", ic:"C", t:"Responder una consulta ciudadana", s:"Una vecina pregunta, las bases responden, la IA redacta", ia:"claude",
-   prompt:"CONTEXTO: Trabajo en la unidad que responde consultas sobre un fondo concursable municipal. Te paso la consulta de una vecina y el extracto oficial de las bases.\n\nROL: Actúa como ejecutiva de atención ciudadana, cálida y precisa.\n\nESPECIFICACIONES: Responde solo con lo que dicen las bases y cita el artículo de cada afirmación. Si algo no se puede confirmar con las bases, dilo y explica qué debe hacer la persona. Máximo 180 palabras. Sin tecnicismos. No prometas nada que las bases no digan.\n\nACCIÓN: Redacta la respuesta lista para enviar.",
-   insumo:"CONSULTA (ejemplo ficticio)\n«Hola, buenas tardes. Postulé al Fondo Vecinal de Iniciativas Comunitarias con mi junta de vecinos, pero el sistema no me dejó subir el certificado de vigencia porque dice que está vencido. Lo saqué hace 2 meses. ¿Puedo mandarlo por correo? ¿Y si nos dejan fuera, igual podemos postular el próximo año? Gracias.»\n\nEXTRACTO DE BASES (ejemplo ficticio)\nArt. 5. Documentos obligatorios: certificado de vigencia de la personalidad jurídica emitido con una antigüedad no superior a 60 días corridos a la fecha de postulación.\nArt. 6. Toda la documentación deberá ingresarse exclusivamente a través de la plataforma de postulación. No se aceptarán antecedentes enviados por correo electrónico u otros medios.\nArt. 9. Las organizaciones podrán solicitar aclaraciones hasta 5 días hábiles antes del cierre de la convocatoria, a través del formulario de consultas.\nArt. 14. Las organizaciones declaradas inadmisibles podrán postular en convocatorias futuras, siempre que cumplan los requisitos vigentes en cada una.",
-   vuelta:"¿Qué parte de la consulta no se puede responder con certeza usando solo las bases? Explícame por qué, y escribe las dos preguntas que yo debería hacerle a mi jefatura antes de responder.",
-   mira:"La trampa está en «hace 2 meses»: ¿son más o menos de 60 días corridos? Una buena respuesta no lo asume. Mira si la IA lo detectó sola."},
-  {id:"jefatura", ic:"D", t:"De informe largo a minuta para la jefatura", s:"Lo que tu jefatura tiene que decidir, en una página", ia:"claude",
-   prompt:"CONTEXTO: Mi jefatura tiene 5 minutos para leer el avance del programa antes del comité del lunes, y tiene que tomar decisiones.\n\nROL: Actúa como asesor de gestión pública experto en minutas ejecutivas.\n\nESPECIFICACIONES: Máximo una página. Empieza por las decisiones requeridas. Separa con claridad los HECHOS del reporte de las INTERPRETACIONES del equipo que aún no están validadas. Usa solo cifras del reporte.\n\nACCIÓN: Entrégame una minuta ejecutiva con: decisiones requeridas (con fecha), 3 hallazgos clave, riesgos y antecedentes de respaldo.",
-   insumo:"REPORTE DE AVANCE TRIMESTRAL (ejemplo ficticio)\nPrograma Ventanilla Digital Municipal\n\nDurante el trimestre se habilitaron 14 de los 20 trámites comprometidos en la ventanilla digital. Los 6 trámites restantes dependen de la integración con el sistema de pagos, cuya licitación fue declarada desierta en agosto por falta de oferentes que cumplieran los requisitos técnicos. El equipo propone relicitar con requisitos ajustados, lo que implica un retraso estimado de 4 meses.\n\nEl uso de la ventanilla creció de 1.200 a 3.400 solicitudes mensuales. Sin embargo, el 38% de las solicitudes de permisos de circulación se abandona en el paso de carga de documentos. El equipo atribuye esto a que el formulario no funciona bien en celulares, aunque no se ha realizado un testeo con usuarios para confirmarlo.\n\nLa mesa de ayuda recibió 410 consultas, de las cuales el 60% corresponde a recuperación de clave. Se recomienda evaluar la integración con ClaveÚnica, que requiere aprobación de la jefatura de servicio.\n\nEl presupuesto ejecutado alcanza el 71%. Queda pendiente la contratación de un segundo desarrollador, aprobada en junio pero sin proceso iniciado.\n\nDecisiones requeridas antes del 15 de diciembre: (1) aprobar la relicitación del sistema de pagos; (2) definir si se avanza con la integración de ClaveÚnica; (3) iniciar la contratación del desarrollador.",
-   vuelta:"Convierte la minuta en 3 diapositivas: cada una con un título que diga la conclusión, no el tema, y máximo 3 viñetas.",
-   mira:"¿Separó el «hecho» (38% abandona) de la «interpretación» (que es por el celular)? Esa distinción es la que evita que la jefatura decida sobre una hipótesis."},
-  {id:"postits", ic:"★", bonus:true, t:"Bonus: de notas a mano a matriz de hallazgos", s:"Para mesas rápidas. Necesitas papel, lápiz y la cámara del celular", ia:"gemini",
-   prompt:"CONTEXTO: Te adjunto la foto de notas escritas a mano por las personas de mi mesa en un taller participativo. Cada nota responde: ¿qué es lo que más tiempo te quita en tu trabajo?\n\nROL: Actúa como investigador en diseño de servicios públicos.\n\nESPECIFICACIONES: Primero transcribe cada nota tal cual. Luego agrúpalas por tema. Distingue lo que dijeron las personas de tus interpretaciones. Si algo no se lee, escribe [ilegible] en vez de adivinar.\n\nACCIÓN: Entrégame una matriz de hallazgos con: tema, notas que lo respaldan, coincidencias, diferencias y necesidades detectadas.",
-   insumo:"CÓMO HACERLO\n1. En una hoja, cada persona de la mesa escribe a mano una frase: ¿qué es lo que más tiempo te quita en tu trabajo?\n2. Sáquenle una foto a la hoja.\n3. En Gemini o ChatGPT, adjunten la foto y peguen el prompt.",
-   vuelta:"Con esta matriz, propón 3 tareas que esta mesa podría empezar a delegar en la IA mañana, y una que nunca debería delegar. Justifica cada una en una línea.",
-   mira:"De letra a mano a matriz de hallazgos en segundos. Es el ejemplo número uno que propuso el Laboratorio de Gobierno, hecho en vivo con su propia mesa."}
+ {
+  "id": "postulaciones",
+  "ic": "A",
+  "t": "Revisor de postulaciones",
+  "s": "Bases y 3 postulaciones. La IA arma la matriz y caza lo que no cuadra",
+  "ia": "claude",
+  "pdf": "reto-a-postulaciones.pdf",
+  "prompt": "CONTEXTO: Trabajo en la unidad que revisa las postulaciones a un fondo concursable municipal. Te pego las bases y tres postulaciones. Debo entregar al comité una revisión de requisitos antes del viernes.\n\nROL: Actúa como analista de revisión de admisibilidad con experiencia en fondos concursables del sector público.\n\nESPECIFICACIONES: Revisa cada postulación contra cada requisito de las bases, incluidos montos, porcentajes, fechas, ítems no financiables e inhabilidades. Haz tú los cálculos (sumas, porcentajes, días entre fechas) y muéstralos. Usa solo lo que está en los documentos. Clasifica cada requisito como CUMPLE, NO CUMPLE o AMBIGUO, y cita el artículo de las bases y la parte de la postulación que respalda cada observación. No decidas la admisibilidad: eso lo resuelve el comité.\n\nACCIÓN: Entrégame (1) una matriz por postulación y requisito, (2) una lista de alertas ordenadas de la más grave a la menos grave y (3) las preguntas que el comité debería resolver.",
+  "insumo": "FONDO CONCURSABLE BARRIO ACTIVO 2027\nMunicipalidad de San Aurelio (ejemplo ficticio)\nExtracto de bases\n\nArtículo 3. Plazo. Las postulaciones se recibirán hasta las 23:59 horas del lunes 15 de marzo de 2027.\n\nArtículo 4. Postulantes. Podrán postular organizaciones comunitarias territoriales o funcionales con personalidad jurídica vigente y domicilio en la comuna.\n\nArtículo 5. Montos. Cada proyecto podrá solicitar hasta $3.000.000. La organización deberá comprometer un aporte propio, en dinero o valorizado, equivalente a lo menos al 10% del costo total del proyecto (monto solicitado más aporte propio).\n\nArtículo 6. Documentos obligatorios.\na) Formulario de postulación completo.\nb) Certificado de vigencia de la personalidad jurídica, emitido con una antigüedad no superior a 60 días corridos a la fecha de cierre de postulaciones.\nc) Carta de compromiso del aporte propio, firmada por el representante legal de la organización.\nd) Presupuesto detallado por ítem, cuya suma debe coincidir con el monto solicitado.\ne) Al menos una cotización por cada ítem cuyo valor supere los $500.000.\n\nArtículo 7. Gastos no financiables.\na) Gastos de alimentación que superen el 10% del monto solicitado.\nb) Remuneraciones u honorarios a integrantes de la directiva de la organización postulante.\nc) Adquisición de vehículos.\n\nArtículo 8. Plazo de ejecución. Los proyectos deberán ejecutarse en un plazo máximo de 6 meses.\n\nArtículo 9. Inhabilidades. No podrán postular las organizaciones que mantengan rendiciones pendientes de fondos municipales anteriores, según el listado de la Dirección de Desarrollo Comunitario incluido en el Anexo 1.\n\nArtículo 10. Revisión. La unidad técnica revisará el cumplimiento de requisitos. La declaración de admisibilidad corresponde al Comité Evaluador.\n\nANEXO 1. Organizaciones con rendiciones pendientes al 1 de marzo de 2027\n- Centro de Madres Las Camelias. Fondo Barrio Activo 2025. Monto pendiente: $620.000.\n- Club Deportivo Los Halcones. Fondo Barrio Activo 2025. Monto pendiente: $850.000.\n- Comité de Adelanto Villa Los Aromos. Fondo Verde 2026. Monto pendiente: $410.000.\n\n---\n\nPOSTULACIÓN N° 1 (ejemplo ficticio)\nOrganización: Junta de Vecinos Villa Esperanza\nTipo: organización territorial. Domicilio: San Aurelio.\nProyecto: Plaza de bolsillo con huerto comunitario\nMonto solicitado: $2.950.000\nAporte propio: $350.000 valorizado (mano de obra de vecinos y vecinas)\nPlazo de ejecución: 5 meses\n\nPresupuesto:\n- Materiales para jardineras: $1.200.000 (cotización adjunta)\n- Tierra de hoja y plantas: $480.000\n- Herramientas: $360.000\n- Sistema de riego por goteo: $620.000 (cotización adjunta)\n- Señalética: $200.000\n\nDocumentos adjuntos: formulario completo; certificado de vigencia emitido el 20 de febrero de 2027; carta de compromiso firmada por la presidenta, representante legal.\n\n---\n\nPOSTULACIÓN N° 2 (ejemplo ficticio)\nOrganización: Club Deportivo Los Halcones\nTipo: organización funcional. Domicilio: San Aurelio.\nProyecto: Escuela de fútbol femenino para niñas de 8 a 14 años\nMonto solicitado: $2.400.000\nAporte propio: $300.000 en dinero\nPlazo de ejecución: 6 meses\n\nPresupuesto:\n- Implementación deportiva (balones, conos, petos): $780.000 (cotización adjunta)\n- Honorarios de monitora deportiva externa, 6 meses: $1.200.000 (se adjunta currículum de la monitora)\n- Colaciones para las niñas: $240.000\n- Traslados a campeonatos: $180.000\n\nDocumentos adjuntos: formulario completo; certificado de vigencia emitido el 3 de enero de 2027; carta de compromiso firmada por el presidente, representante legal.\n\n---\n\nPOSTULACIÓN N° 3 (ejemplo ficticio)\nOrganización: Agrupación Cultural Raíces del Sur\nTipo: organización funcional. Domicilio: San Aurelio.\nProyecto: Festival comunal de murgas y batucadas\nMonto solicitado: $3.000.000\nAporte propio: $200.000 en dinero\nPlazo de ejecución: 8 meses (marzo a octubre)\n\nPresupuesto:\n- Arriendo de equipo de sonido: $650.000 (cotización pendiente, se enviará)\n- Honorarios de coordinación general, a cargo de la presidenta de la agrupación: $600.000\n- Colaciones y refrigerios para artistas: $450.000\n- Vestuario y materiales: $900.000 (cotización adjunta)\n- Difusión: $400.000\n\nDocumentos adjuntos: formulario completo; certificado de vigencia emitido el 1 de marzo de 2027; carta de compromiso firmada por el tesorero de la agrupación.",
+  "vuelta": "Para cada postulación con observaciones, redacta una carta breve y cordial a la organización indicando qué debe corregir o aclarar, citando el artículo de las bases. No adelantes si quedará admisible o no.",
+  "mira": "Hay 10 trampas plantadas en las postulaciones. Antes de abrir la lista, cuenta cuántas encontró la IA.",
+  "trampas": [
+   "Postulación 1: los ítems suman $2.860.000, pero solicita $2.950.000 (art. 6 d).",
+   "Postulación 2: el certificado de vigencia tiene 71 días al cierre; el máximo es 60 (art. 6 b).",
+   "Postulación 2: el club aparece en el Anexo 1 con una rendición pendiente (art. 9).",
+   "Postulación 2: la monitora cuesta más de $500.000 y viene con currículum, no con cotización. Ambiguo (art. 6 e).",
+   "Postulación 3: aporte propio de $200.000 sobre un total de $3.200.000 = 6,25%; el mínimo es 10% (art. 5).",
+   "Postulación 3: el sonido ($650.000) no tiene cotización (art. 6 e).",
+   "Postulación 3: se pagan honorarios a la presidenta de la agrupación (art. 7 b).",
+   "Postulación 3: las colaciones son el 15% del monto solicitado; el máximo es 10% (art. 7 a).",
+   "Postulación 3: 8 meses de ejecución; el máximo es 6 (art. 8).",
+   "Postulación 3: la carta la firma el tesorero, no el representante legal. Ambiguo (art. 6 c).",
+   "No es trampa: las colaciones de la postulación 2 son exactamente el 10%. Cumple, porque el límite es «superar» el 10%. Si la IA lo marca como error, también es un hallazgo."
+  ]
+ },
+ {
+  "id": "inconsistencias",
+  "ic": "B",
+  "t": "Cazador de inconsistencias",
+  "s": "Una resolución y su convocatoria, a punto de publicarse. ¿Dicen lo mismo?",
+  "ia": "claude",
+  "pdf": "reto-b-inconsistencias.pdf",
+  "prompt": "CONTEXTO: Mañana se publica la convocatoria de un programa municipal. Te pego la resolución que aprueba las bases y el texto de la convocatoria que va a salir en redes y en la web. Si no dicen lo mismo, vamos a tener reclamos y recursos.\n\nROL: Actúa como revisor jurídico-administrativo con ojo de auditor.\n\nESPECIFICACIONES: Compara los dos documentos dato por dato: fechas, montos, cupos, requisitos, canales, plazos y referencias normativas. Revisa también si cada documento se contradice a sí mismo. Usa solo lo que está escrito. No decidas cuál documento está correcto: eso lo define el equipo.\n\nACCIÓN: Entrégame una tabla con: dato, qué dice la resolución, qué dice la convocatoria, dónde aparece cada uno y nivel de riesgo (alto, medio o bajo). Después, la lista de preguntas que el equipo debe resolver antes de publicar.",
+  "insumo": "MUNICIPALIDAD DE SAN AURELIO (ejemplo ficticio)\nDirección de Desarrollo Comunitario\nRESOLUCIÓN EXENTA N° 312\nSan Aurelio, 22 de marzo de 2027\n\nVISTOS: Las facultades que confiere la ley orgánica de municipalidades y el Decreto Alcaldicio N° 1.245 de 2026, que aprueba el presupuesto municipal 2027.\n\nCONSIDERANDO:\n1. Que el Decreto Alcaldicio N° 1.245 de 2026 contempla recursos para el fomento del emprendimiento femenino.\n2. Que es necesario establecer las bases del Programa Emprende Mujer 2027.\n\nRESUELVO:\n1. Apruébanse las bases del Programa Emprende Mujer 2027, financiado con cargo al Decreto Alcaldicio N° 1.254 de 2026.\n2. Podrán postular mujeres entre 18 y 60 años, con domicilio en la comuna y un emprendimiento con al menos seis meses de funcionamiento.\n3. Se seleccionarán hasta 35 beneficiarias, cada una de las cuales recibirá un aporte de hasta $1.200.000 para capital de trabajo o equipamiento.\n4. Las postulaciones se recibirán exclusivamente a través de la plataforma en línea del municipio, desde el 1 de abril hasta el 23 de abril de 2027, a las 14:00 horas.\n5. Los resultados se publicarán dentro de los 20 días hábiles siguientes al cierre.\n6. Anótese, comuníquese y archívese.\n\n---\n\nCONVOCATORIA PARA REDES Y WEB (ejemplo ficticio)\nMunicipalidad de San Aurelio\n\n¡Llegó Emprende Mujer 2027!\n\nSi eres mujer mayor de 18 años, vives en San Aurelio y tienes un emprendimiento funcionando hace al menos seis meses, esta es tu oportunidad.\n\nSeleccionaremos 40 emprendimientos, que recibirán hasta $1.500.000 cada uno para capital de trabajo o equipamiento.\n\nPostula desde el 1 de abril hasta el viernes 30 de abril de 2027, en línea en nuestra web o de manera presencial en la oficina de DIDECO (lunes a viernes, de 9:00 a 14:00).\n\nResultados: dentro de los 20 días hábiles siguientes al cierre.\nConsultas: oficina de DIDECO.",
+  "vuelta": "Redacta un memorándum breve a la jefatura de DIDECO que informe las inconsistencias, recomiende no publicar hasta corregirlas y proponga el texto corregido de la convocatoria.",
+  "mira": "Hay 6 inconsistencias plantadas, y una está escondida dentro del mismo documento.",
+  "trampas": [
+   "Fecha de cierre: la resolución dice 23 de abril; la convocatoria, 30 de abril.",
+   "Monto: hasta $1.200.000 en la resolución; hasta $1.500.000 en la convocatoria.",
+   "Cupos: hasta 35 en la resolución; 40 en la convocatoria.",
+   "Edad: entre 18 y 60 años en la resolución; «mayor de 18» en la convocatoria.",
+   "Canal: solo en línea en la resolución; en línea o presencial en la convocatoria.",
+   "Dentro de la resolución: los vistos y el considerando citan el Decreto N° 1.245, pero el resuelvo cita el N° 1.254."
+  ]
+ },
+ {
+  "id": "reclamos",
+  "ic": "C",
+  "t": "De 30 reclamos a 3 problemas de fondo",
+  "s": "Nadie nombra el problema. La IA lo encuentra leyendo entre líneas",
+  "ia": "claude",
+  "pdf": "reto-c-reclamos.pdf",
+  "prompt": "CONTEXTO: Trabajo en la unidad de atención ciudadana de un municipio. Te pego 30 reclamos recibidos el último mes sobre el permiso de circulación en línea. Las personas describen sus problemas con sus propias palabras.\n\nROL: Actúa como analista de experiencia usuaria en servicios públicos.\n\nESPECIFICACIONES: Primero clasifica cada reclamo, por número, en una de estas categorías: Plataforma web, Pagos, Documentos, Atención presencial u Otro. Marca los ambiguos y los que no corresponden a este trámite. Después ve más allá de las categorías: busca problemas de fondo que expliquen varios reclamos a la vez, aunque las personas los describan distinto. Para cada problema de fondo indica la hipótesis de causa, los números de los reclamos que la respaldan, qué tan fuerte es la evidencia y qué dato confirmaría la hipótesis. No inventes datos que no estén en los reclamos.\n\nACCIÓN: Entrégame la tabla de clasificación y los 3 problemas de fondo más importantes, ordenados por impacto.",
+  "insumo": "RECLAMOS SOBRE EL PERMISO DE CIRCULACIÓN EN LÍNEA (ejemplos ficticios)\nMunicipalidad de San Aurelio · Último mes · 30 reclamos\n\n1. Felicitaciones, este año pagué el permiso en cinco minutos desde la casa. Muy bien.\n2. Llené todo, fui a buscar la revisión técnica al auto porque no me acordaba del número y cuando volví a pagar me dijo error. Tuve que empezar de cero.\n3. Subí la foto del SOAP desde el celular y me sale «formato no válido». La foto se ve perfecta.\n4. Mi mamá tiene 78 años y no tiene ClaveÚnica. Fuimos a la municipalidad y había una fila de dos horas.\n5. El pago no pasa. Me demoré harto en encontrar los papeles y al final la página me botó.\n6. No hay dónde estacionar frente a la municipalidad. Deberían habilitar más estacionamientos.\n7. Escaneé el certificado con el teléfono y no lo acepta. Después lo mandé a mi correo, lo bajé en el computador como PDF y ahí sí.\n8. Soy adulto mayor, no manejo computador. Llamé al teléfono y nadie contesta.\n9. Intenté pagar tres veces. Las tres veces me dijo «sesión expirada» justo al final.\n10. Necesito renovar mi licencia de conducir y no encuentro dónde pedir hora en la página.\n11. La página no reconoce las fotos que saco con mi iPhone. ¿Qué formato quieren?\n12. En la oficina hay una sola persona atendiendo el permiso de circulación. Mi papá esperó toda la mañana.\n13. Estaba comparando el valor con el del año pasado, me demoré un rato y cuando apreté pagar se cayó todo.\n14. El funcionario de la ventanilla 3 me trató de mala manera cuando pregunté por segunda vez.\n15. Me rechazó el documento de la revisión técnica. Era una foto clarita.\n16. ¿Dónde pago una multa del TAG? No sale en la página.\n17. Se me cortó el pago cuando ya había ingresado la tarjeta. Había estado como veinte minutos llenando los datos.\n18. Mi abuelita no sabe usar la ClaveÚnica y nadie le explica. ¿No pueden atenderla por teléfono?\n19. Saqué foto del padrón con el celular y la plataforma dice que el archivo no es válido.\n20. Deberían permitir pagar el permiso en cuotas con tarjeta de crédito.\n21. Me fui a buscar el SOAP que estaba en el correo, volví y el botón de pagar ya no funcionaba.\n22. No funciona nada. Pésimo servicio.\n23. Los adultos mayores no tenemos por qué saber usar internet. Pongan más gente en la oficina.\n24. Subí las fotos de los documentos desde el teléfono y no avanza. Con el notebook de mi hijo sí pude.\n25. Las obras al lado de la municipalidad hacen mucho ruido desde temprano.\n26. Tuve que llenar el formulario dos veces porque la primera vez el pago tiró error. Me demoré porque no encontraba la revisión técnica.\n27. Necesito que el comprobante salga a nombre de mi empresa, no a mi nombre.\n28. Mandé la foto del certificado de homologación y me dice formato incorrecto. ¿Tengo que tener escáner?\n29. Fui a la oficina con mi vecino de 80 años y nos dijeron que mejor lo hiciéramos por internet. Él no tiene correo.\n30. Me cobraron dos veces. La primera vez la página me dio error al pagar, volví a intentar y después vi dos cargos en mi cuenta.",
+  "vuelta": "Para cada problema de fondo, propón 2 indicadores de seguimiento con fórmula, fuente de datos y frecuencia de medición, y señala qué datos nos faltan hoy para calcularlos.",
+  "mira": "Hay 3 problemas de fondo escondidos. Ninguna persona los nombra tal cual.",
+  "trampas": [
+   "La sesión expira mientras la gente busca sus documentos, y el pago falla al final (reclamos 2, 5, 9, 13, 17, 21 y 26).",
+   "El reclamo 30 es la consecuencia del anterior: el cobro doble al reintentar el pago.",
+   "La plataforma no acepta fotos tomadas con el celular, solo PDF (reclamos 3, 7, 11, 15, 19, 24 y 28).",
+   "Las personas mayores sin ClaveÚnica no tienen un canal que funcione: la oficina está saturada y el teléfono no contesta (reclamos 4, 8, 12, 18, 23 y 29).",
+   "No corresponden a este trámite: el 10 (licencia de conducir) y el 16 (multa del TAG). El 22 es ambiguo."
+  ]
+ },
+ {
+  "id": "taller",
+  "ic": "D",
+  "t": "Taller participativo en vivo",
+  "s": "Las notas a mano de tu mesa, convertidas en matriz de hallazgos",
+  "ia": "gemini",
+  "pdf": null,
+  "prompt": "CONTEXTO: Te adjunto la foto de notas escritas a mano por las personas de mi mesa en un taller participativo. Cada nota responde: ¿qué es lo que más tiempo te quita en tu trabajo?\n\nROL: Actúa como investigador en diseño de servicios públicos.\n\nESPECIFICACIONES: Primero transcribe cada nota tal cual. Luego agrúpalas por tema. Distingue lo que dijeron las personas de tus interpretaciones. Si algo no se lee, escribe [ilegible] en vez de adivinar.\n\nACCIÓN: Entrégame una matriz de hallazgos con: tema, notas que lo respaldan, coincidencias, diferencias y necesidades detectadas.",
+  "insumo": "CÓMO HACERLO\n1. En una hoja, cada persona de la mesa escribe a mano una frase: ¿qué es lo que más tiempo te quita en tu trabajo?\n2. Sáquenle una foto a la hoja.\n3. En Gemini, ChatGPT o Claude, adjunten la foto y peguen el prompt.",
+  "vuelta": "Con esta matriz, propón 3 alternativas para el problema que más se repite. Compáralas en una tabla por aporte esperado, viabilidad, riesgos y supuestos que necesitan validación.",
+  "mira": "De letra a mano a matriz de hallazgos en segundos, con lo que escribió tu propia mesa. Revisa que no haya adivinado lo que no se leía.",
+  "trampas": []
+ },
+ {
+  "id": "revisor",
+  "ic": "★",
+  "bonus": true,
+  "t": "Bonus: el revisor implacable",
+  "s": "Antes de llevar una propuesta, que la destrocen tres revisores",
+  "ia": "chatgpt",
+  "pdf": "reto-e-propuesta.pdf",
+  "prompt": "CONTEXTO: Antes de presentar una propuesta a mi jefatura, quiero someterla a la revisión más dura posible. Te pego la propuesta.\n\nROL: Vas a hacer de tres revisores distintos, uno por uno: (1) un auditor con mirada de control, que busca respaldo, legalidad y riesgos de probidad; (2) una vecina de 76 años que hace este trámite todos los años; (3) la jefatura de finanzas, que tiene que defender el presupuesto.\n\nESPECIFICACIONES: Cada revisor da sus 3 objeciones más fuertes, en su propio tono, citando la frase exacta de la propuesta que objeta. No suavices: el objetivo es encontrar los puntos débiles antes de que los encuentre otra persona.\n\nACCIÓN: Entrégame las objeciones de los tres revisores y, al final, cuál es la objeción más peligrosa y por qué.",
+  "insumo": "PROPUESTA DE MEJORA (ejemplo ficticio)\nMunicipalidad de San Aurelio\nPara: Jefatura de Administración y Finanzas\nDe: Unidad de Atención Ciudadana\nMateria: Atención 100% digital del permiso de circulación desde 2028\n\nProponemos cerrar la atención presencial del permiso de circulación a partir del 1 de febrero de 2028 y realizar el trámite exclusivamente en línea.\n\nFundamentos:\n1. La mayoría de las personas ya paga en línea.\n2. El cierre de la ventanilla permitirá ahorrar aproximadamente $40.000.000 al año.\n3. La plataforma funciona bien y los reclamos son marginales.\n4. Las personas que no tengan acceso a internet podrán pedir ayuda a un familiar.\n\nPlan: anunciar el cambio en enero de 2028 por redes sociales y cerrar la ventanilla en febrero, que es cuando se concentra el trámite.\n\nRecursos: no requiere recursos adicionales.",
+  "vuelta": "Reescribe la propuesta para que resista las 9 objeciones. Marca entre corchetes cada dato que todavía tenemos que conseguir para sostenerla.",
+  "mira": "La propuesta tiene 6 debilidades plantadas. Fíjate si la IA las ve desde los tres ángulos.",
+  "trampas": [
+   "«La mayoría ya paga en línea»: sin cifra ni fuente.",
+   "Ahorro de $40.000.000 al año: sin cálculo ni respaldo.",
+   "«Los reclamos son marginales»: sin datos. Si hiciste el reto C, sabes que no es así.",
+   "Deja sin canal a quienes no tienen internet o ClaveÚnica. «Pedir ayuda a un familiar» no es un canal de atención.",
+   "Anuncia en enero y cierra en febrero, justo cuando se concentra el trámite, sin transición.",
+   "«No requiere recursos adicionales», aunque la plataforma necesitaría mejoras y soporte."
+  ]
+ }
 ];
 
 /* ---------------- kit ---------------- */
@@ -1079,26 +1152,34 @@ function pintaRetos(){
 function pintaReto(){
   var r=retoActual(), d=$("retoDetalle"); d.textContent="";
   if(!r){ var p=document.createElement("p"); p.className="meta"; p.textContent="Elige un reto para ver el prompt."; d.appendChild(p); return; }
-  var x=IA[r.ia];
+  var x=IA[r.ia], conDocs=!!r.pdf;
   var html=
-   '<div class="card"><h3><span class="num">1</span>El prompt</h3><div class="salida" id="rPrompt"></div></div>'+
-   '<div class="card"><h3><span class="num">2</span>'+(r.id==="postits"?"La dinámica":"El insumo (ficticio)")+'</h3><div class="insumo" id="rInsumo"></div></div>'+
-   '<div class="card"><h3><span class="num">3</span>Cópialo y pégalo</h3>'+
+   '<div class="card"><h3><span class="num">1</span>Cópialo y pégalo</h3>'+
      '<p class="meta" style="margin:0 0 12px">Recomendada: <b>'+x.n+'</b>, porque '+x.por.charAt(0).toLowerCase()+x.por.slice(1)+'</p>'+
-     '<div class="row"><button type="button" class="btn sol" id="rCopiar">'+(r.id==="postits"?"Copiar prompt":"Copiar prompt + insumo")+'</button>'+
-     '<a class="btn ia" data-rec="1" href="'+x.url+'" target="_blank" rel="noopener">Abrir '+x.n+'</a></div></div>'+
+     '<div class="row"><button type="button" class="btn sol" id="rCopiar">'+(conDocs?"Copiar prompt + documentos":"Copiar prompt")+'</button>'+
+     '<a class="btn ia" data-rec="1" href="'+x.url+'" target="_blank" rel="noopener">Abrir '+x.n+'</a></div>'+
+     (conDocs?'<p class="meta" style="margin:12px 0 0">¿Estás en la laptop? También puedes <a id="rPdf" target="_blank" rel="noopener">descargar los documentos en PDF</a> y adjuntarlos, y pegar solo el prompt.</p>':'')+
+   '</div>'+
+   '<div class="card"><h3><span class="num">2</span>El prompt</h3><div class="salida" id="rPrompt"></div>'+
+     (conDocs?'<div class="row" style="margin-top:12px"><button type="button" class="btn sm" id="rCopiarSolo">Copiar solo el prompt</button></div>':'')+'</div>'+
+   '<div class="card"><h3><span class="num">3</span>'+(conDocs?"Los documentos (ficticios)":"La dinámica")+'</h3><div class="insumo" id="rInsumo"></div></div>'+
    '<div class="card"><h3><span class="num">4</span>Segunda vuelta</h3><p class="meta" style="margin:0 0 10px">En la misma conversación, pega esto:</p><div class="salida" id="rVuelta"></div>'+
      '<div class="row" style="margin-top:12px"><button type="button" class="btn sm" id="rCopiarV">Copiar segunda vuelta</button></div></div>'+
    '<div class="card ok"><h3>Lo que tienes que mirar</h3><p id="rMira" style="margin:0 0 12px"></p>'+
-     '<label class="check"><input type="checkbox" id="rHecho"> Lo ejecuté y revisé el resultado.</label></div>';
+     '<label class="check"><input type="checkbox" id="rHecho"> Lo ejecuté y revisé el resultado.</label>'+
+     (r.trampas && r.trampas.length ? '<details class="ayuda" id="rTrampasBox" style="margin-top:14px"><summary>Ver las trampas plantadas</summary><ol id="rTrampas" style="margin:10px 0 0;padding-left:20px;font-size:.92rem"></ol></details>' : '')+
+   '</div>';
   d.innerHTML=html;
   $("rPrompt").textContent=r.prompt;
   $("rInsumo").textContent=r.insumo;
   $("rVuelta").textContent=r.vuelta;
   $("rMira").textContent=r.mira;
+  if(conDocs) $("rPdf").href=r.pdf;
+  if($("rTrampas")) r.trampas.forEach(function(t){ var li=document.createElement("li"); li.style.marginBottom="6px"; li.textContent=t; $("rTrampas").appendChild(li); });
   $("rHecho").checked=!!st.retoHecho[r.id];
   $("rHecho").addEventListener("change",function(){ st.retoHecho[r.id]=this.checked; guardar(); refrescar(); });
-  $("rCopiar").addEventListener("click",function(){ copiar(r.id==="postits" ? r.prompt : r.prompt+"\n\n---\n\n"+r.insumo, this, "Copiado"); });
+  $("rCopiar").addEventListener("click",function(){ copiar(conDocs ? r.prompt+"\n\n---\n\nDOCUMENTOS\n\n"+r.insumo : r.prompt, this, "Copiado"); });
+  if($("rCopiarSolo")) $("rCopiarSolo").addEventListener("click",function(){ copiar(r.prompt+"\n\nLos documentos van adjuntos.", this, "Copiado"); });
   $("rCopiarV").addEventListener("click",function(){ copiar(r.vuelta,this,"Copiada"); });
 }
 
